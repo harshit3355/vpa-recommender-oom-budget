@@ -24,6 +24,8 @@ spec:
         controlledResources: [memory]   # memory only; pair it with an HPA on CPU
 ```
 
+Write-up on Medium: [Ask for 0.01 OOM Kills a Day, Get 0.0101: A VPA Recommender](https://medium.com/@harshitnagila555/ask-for-0-01-oom-kills-a-day-get-0-0101-a-vpa-recommender-b00cf9451067)
+
 ## Results
 
 Replay of the public Google 2011 Borg trace: 21 days of 5-minute memory peaks of long-running tasks, the first 7 days for warm-up. Every recommender sets each container's memory limit once an hour and again right after an OOM kill; a peak above the limit is an OOM kill, and a recommender only ever sees usage capped at its own limit. Held-out set: 3,179 tasks, 44,398 scored container-days ([full tables](reports/benchmark.md); how the held-out set was used, including a second run, is [below](#how-the-design-was-chosen-and-how-the-held-out-set-was-used)).
